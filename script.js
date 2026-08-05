@@ -21,6 +21,39 @@ const db = getDatabase(app);
 const ROWS_PER_PAGE = 5;
 const ROTATION_INTERVAL_MS = 15000;
 
+const TRIBUNAL_DISPLAY_NAMES = {
+    BPRT: "Business Premises Rent Tribunal",
+    CMAT: "Communication & Multimedia Appeals Tribunal",
+    CT: "Competition Tribunal",
+    COT: "Co-operatives Tribunal",
+    CRT: "Copyright Tribunal",
+    EAT: "Education Appeals Tribunal",
+    EPT: "Energy and Petroleum Tribunal",
+    FCT: "Financial Center Tribunal",
+    HAT: "HIV & Aids Tribunal",
+    IPT: "Industrial Property Tribunal",
+    LAT: "Land Acquisition Tribunal",
+    LEAT: "Legal Education Appeals Tribunal",
+    MSET: "Micro & Small Enterprises Tribunal",
+    NCAART: "National Civil Aviation Administrative Review Tribunal",
+    NET: "National Environment Tribunal",
+    PPDT: "Political Parties Disputes Tribunal",
+    PPPC: "Public Private Partnerships Petitions Committee",
+    RRT: "Rent Restriction Tribunals",
+    SDT: "Sports Disputes Tribunal",
+    ST: "Standards Tribunal",
+    TAT: "Tax Appeals Tribunal",
+    TLAB: "Transport Licensing Appeal Board",
+    WAB: "Water Appeals Board",
+    TRLAP: "TRLAP",
+};
+
+function tribunalDisplayName(abbr) {
+    if (!abbr) return "";
+    const upper = String(abbr).toUpperCase().trim();
+    return TRIBUNAL_DISPLAY_NAMES[upper] || abbr;
+}
+
 let displayPages = [];
 let currentPageIndex = 0;
 let rotationTimer = null;
@@ -74,7 +107,7 @@ function processData(allData) {
 function renderCurrentPage() {
     const page = displayPages[currentPageIndex];
     if (!page) return;
-    document.getElementById("tribunalTitle").innerText = `${page.tribunal} Matters`;
+    document.getElementById("tribunalTitle").innerText = `${tribunalDisplayName(page.tribunal)} Matters`;
     document.getElementById("scheduleTable").style.display = "table";
     document.getElementById("noDataMessage").classList.add("hidden");
 
@@ -82,7 +115,7 @@ function renderCurrentPage() {
     page.rows.forEach((m) => {
         html += `<tr>
             <td>${m.date || "-"}</td>
-            <td>${m.tribunal || "-"}</td>
+            <td>${tribunalDisplayName(m.tribunal)}</td>
             <td class="officer-name">${m.officer || "-"}</td>
             <td class="matter-type">${m.matterType || "-"}</td>
             <td class="case-no"><div>${m.caseLine || m.caseNo || "-"}</div></td>
