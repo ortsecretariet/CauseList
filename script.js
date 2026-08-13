@@ -45,6 +45,7 @@ const TRIBUNAL_DISPLAY_NAMES = {
     TAT: "Tax Appeals Tribunal",
     TLAB: "Transport Licensing Appeal Board",
     WAB: "Water Appeals Board",
+    TRWAC: "Water Tribunal",
     TRLAP: "TRLAP",
 };
 
